@@ -1,10 +1,9 @@
-import { v4 as uuidv4 } from 'uuid'
-
 export const TAGS = [
   'Trabalho', 'Pessoal', 'Estudo', 'Ideias', 'Projetos',
   'Saúde', 'Finanças', 'Receitas', 'Viagem', 'Tecnologia',
 ]
 
+// Demo credentials — mock data only, not for production use
 const initialUsers = [
   {
     id: '1',
@@ -37,7 +36,7 @@ const initialUsers = [
 
 const initialNotes = [
   {
-    id: uuidv4(),
+    id: 'note-001-kickoff',
     userId: '1',
     title: 'Reunião de Kickoff do Projeto',
     content: 'Discutir escopo do SGCPD com a equipe. Pontos principais: definir tecnologias, dividir tarefas, estabelecer cronograma de entregas até 07/06.',
@@ -47,7 +46,7 @@ const initialNotes = [
     updatedAt: '2026-05-28T10:00:00.000Z',
   },
   {
-    id: uuidv4(),
+    id: 'note-002-ideias',
     userId: '1',
     title: 'Ideias para Interface do SGCPD',
     content: 'Inspiração no Evernote: sidebar escura, cards para notas, chips para tags, busca global no topo. Usar MUI com tema verde.',
@@ -57,7 +56,7 @@ const initialNotes = [
     updatedAt: '2026-05-22T14:00:00.000Z',
   },
   {
-    id: uuidv4(),
+    id: 'note-003-compras',
     userId: '1',
     title: 'Lista de Compras do Mês',
     content: 'Arroz, feijão, macarrão, azeite, frango, legumes, frutas da estação, pão integral, leite, ovos.',
@@ -67,7 +66,7 @@ const initialNotes = [
     updatedAt: '2026-05-25T11:00:00.000Z',
   },
   {
-    id: uuidv4(),
+    id: 'note-004-resumo',
     userId: '1',
     title: 'Resumo: Construção de Software II',
     content: 'Principais tópicos: componentização, responsividade Mobile-First, persistência de dados, UX/UI. Critérios: funcionalidade 50%, design 20%, responsividade 20%, docs 10%.',
@@ -77,7 +76,7 @@ const initialNotes = [
     updatedAt: '2026-05-30T16:00:00.000Z',
   },
   {
-    id: uuidv4(),
+    id: 'note-005-treino',
     userId: '1',
     title: 'Plano de Treino - Junho',
     content: 'Segunda: peito + tríceps. Terça: costas + bíceps. Quarta: pernas. Quinta: ombros. Sexta: cardio 30min. Sábado: abdômen. Domingo: descanso.',
@@ -87,7 +86,7 @@ const initialNotes = [
     updatedAt: '2026-05-31T07:30:00.000Z',
   },
   {
-    id: uuidv4(),
+    id: 'note-006-receita',
     userId: '2',
     title: 'Receita: Bolo de Cenoura',
     content: '3 cenouras médias, 3 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 xícaras de farinha, 1 colher de fermento. Bater no liquidificador exceto farinha e fermento.',
