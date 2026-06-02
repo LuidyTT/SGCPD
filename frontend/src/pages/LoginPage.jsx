@@ -27,11 +27,11 @@ export default function LoginPage() {
     setError('')
     try {
       if (tab === 0) {
-        login(form.email, form.password)
+        await login(form.email, form.password)
       } else {
         if (!form.name.trim()) throw new Error('Nome é obrigatório.')
         if (form.password.length < 6) throw new Error('Senha deve ter ao menos 6 caracteres.')
-        register(form.name, form.email, form.password)
+        await register(form.name, form.email, form.password)
       }
       navigate('/notes')
     } catch (err) {
