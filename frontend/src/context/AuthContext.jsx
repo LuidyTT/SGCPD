@@ -13,7 +13,10 @@ export function AuthProvider({ children }) {
     seedIfEmpty()
     setUsers(getUsers())
     const stored = getCurrentUser()
-    if (stored) setCurrentUser(stored)
+    if (stored) {
+      const { password: _, ...safe } = stored
+      setCurrentUser(safe)
+    }
     setLoading(false)
   }, [])
 
@@ -30,7 +33,11 @@ export function AuthProvider({ children }) {
   function register(name, email, password) {
     const all = getUsers()
     if (all.find(u => u.email === email)) throw new Error('E-mail já cadastrado.')
-    const avatar = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
+    const parts = name.trim().split(/\s+/)
+    const avatar = (parts.length >= 2
+      ? parts[0][0] + parts[parts.length - 1][0]
+      : name.substring(0, 2)
+    ).toUpperCase()
     const newUser = { id: uuidv4(), name, email, password, role: 'user', avatar, createdAt: new Date().toISOString() }
     const updated = [...all, newUser]
     saveUsers(updated)
@@ -49,12 +56,17 @@ export function AuthProvider({ children }) {
   function addUser(name, email, password, role = 'user') {
     const all = getUsers()
     if (all.find(u => u.email === email)) throw new Error('E-mail já cadastrado.')
-    const avatar = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
+    const parts = name.trim().split(/\s+/)
+    const avatar = (parts.length >= 2
+      ? parts[0][0] + parts[parts.length - 1][0]
+      : name.substring(0, 2)
+    ).toUpperCase()
     const newUser = { id: uuidv4(), name, email, password, role, avatar, createdAt: new Date().toISOString() }
     const updated = [...all, newUser]
     saveUsers(updated)
     setUsers(updated)
-    return newUser
+    const { password: _, ...safe } = newUser
+    return safe
   }
 
   function updateUser(id, changes) {
@@ -62,7 +74,13 @@ export function AuthProvider({ children }) {
     const updated = all.map(u => {
       if (u.id !== id) return u
       const merged = { ...u, ...changes }
-      if (changes.name) merged.avatar = changes.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()
+      if (changes.name) {
+        const parts = changes.name.trim().split(/\s+/)
+        merged.avatar = (parts.length >= 2
+          ? parts[0][0] + parts[parts.length - 1][0]
+          : changes.name.substring(0, 2)
+        ).toUpperCase()
+      }
       return merged
     })
     saveUsers(updated)

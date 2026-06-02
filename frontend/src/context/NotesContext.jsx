@@ -31,7 +31,7 @@ export function NotesProvider({ children }) {
         n.tags.some(t => t.toLowerCase().includes(q))
       )
     }
-    return result.sort((a, b) => {
+    return [...result].sort((a, b) => {
       if (a.pinned && !b.pinned) return -1
       if (!a.pinned && b.pinned) return 1
       return new Date(b.updatedAt) - new Date(a.updatedAt)
@@ -49,24 +49,30 @@ export function NotesProvider({ children }) {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
-    const updated = [...allNotes, note]
-    setAllNotes(updated)
-    saveNotes(updated)
+    setAllNotes(prev => {
+      const updated = [...prev, note]
+      saveNotes(updated)
+      return updated
+    })
     return note
   }
 
   function updateNote(id, changes) {
-    const updated = allNotes.map(n =>
-      n.id === id ? { ...n, ...changes, updatedAt: new Date().toISOString() } : n
-    )
-    setAllNotes(updated)
-    saveNotes(updated)
+    setAllNotes(prev => {
+      const updated = prev.map(n =>
+        n.id === id ? { ...n, ...changes, updatedAt: new Date().toISOString() } : n
+      )
+      saveNotes(updated)
+      return updated
+    })
   }
 
   function deleteNote(id) {
-    const updated = allNotes.filter(n => n.id !== id)
-    setAllNotes(updated)
-    saveNotes(updated)
+    setAllNotes(prev => {
+      const updated = prev.filter(n => n.id !== id)
+      saveNotes(updated)
+      return updated
+    })
   }
 
   function togglePin(id) {
