@@ -87,7 +87,3 @@ SGCPD/
 └── README.md
 ```
 
-## Integrantes do Grupo
-
-- [Nome do Integrante 1]
-- [Nome do Integrante 2]
